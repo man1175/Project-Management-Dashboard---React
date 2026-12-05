@@ -1,0 +1,415 @@
+
+/* Dashboard layout */
+
+.dashboard-layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sidebar */
+
+.sidebar {
+    width: var(--sidebar-width);
+    flex-shrink: 0;
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    padding: 24px 16px;
+
+    display: flex;
+    flex-direction: column;
+
+    position: sticky;
+    top: 0;
+    height: 100vh;
+}
+
+/* Brand */
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 4px 8px;
+    margin-bottom: 48px;
+}
+
+.brand svg {
+    color: var(--primary);
+}
+
+.brand h2 {
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: -0.8px;
+}
+
+.brand span {
+    color: var(--primary);
+}
+
+/* Workspace label */
+
+.sidebar-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    color: var(--text-secondary);
+    padding: 0 12px;
+    margin-bottom: 14px;
+}
+
+/* Sidebar navigation */
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.sidebar-nav a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 12px 14px;
+    border-radius: var(--radius-md);
+
+    color: var(--text-secondary);
+    font-size: 14px;
+    font-weight: 500;
+
+    transition: background-color 0.2s,
+                color 0.2s;
+}
+
+.sidebar-nav a:hover {
+    background: #f5f5f5;
+    color: var(--text-primary);
+}
+
+.sidebar-nav a.active {
+    background: var(--primary-light);
+    color: #c2410c;
+    font-weight: 600;
+}
+
+/* Sidebar footer */
+
+.sidebar-footer {
+    margin-top: auto;
+    padding: 20px 4px 0;
+    border-top: 1px solid var(--border);
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.avatar {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--primary-light);
+    color: #c2410c;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.profile-info h4 {
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.profile-info p {
+    font-size: 11px;
+    color: var(--text-secondary);
+    margin-top: 4px;
+}
+
+/* Main area */
+
+.main-area {
+    flex: 1;
+    min-width: 0;
+}
+
+/* Navbar */
+
+.navbar {
+    height: var(--navbar-height);
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 28px;
+
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.breadcrumb strong {
+    font-weight: 500;
+    color: var(--text-primary);
+}
+
+.navbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+/* Page content */
+
+.page-content {
+    padding: 32px;
+}
+
+.page-content h1 {
+    font-size: 28px;
+    font-weight: 600;
+    letter-spacing: -0.8px;
+    margin-bottom: 10px;
+}
+
+.page-content p {
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+}
+
+/* Keyboard accessibility */
+
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 768px) {
+
+    .dashboard-layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        position: static;
+        width: 100%;
+        height: auto;
+        padding: 16px;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+        margin-bottom: 20px;
+    }
+
+    .sidebar-label,
+    .sidebar-footer {
+        display: none;
+    }
+
+    .sidebar-nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .sidebar-nav a {
+        padding: 10px;
+        gap: 6px;
+        font-size: 12px;
+    }
+
+    .navbar {
+        padding: 0 16px;
+    }
+
+    .page-content {
+        padding: 20px;
+    }
+}
+
+/* Hamburger menu and sidebar controls */
+
+.navbar-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.sidebar-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+}
+
+.menu-toggle,
+.sidebar-close {
+    display: none;
+    background: transparent;
+    border: none;
+    color: var(--text-primary);
+    padding: 6px;
+    border-radius: var(--radius-md);
+    align-items: center;
+    justify-content: center;
+}
+
+.menu-toggle:hover,
+.sidebar-close:hover {
+    background: var(--primary-light);
+    color: var(--primary);
+}
+
+.sidebar-overlay {
+    display: none;
+}
+
+
+/* Mobile responsiveness */
+
+@media (max-width: 768px) {
+
+    .dashboard-layout {
+        display: block;
+    }
+
+    .main-area {
+        width: 100%;
+    }
+
+    /* Off-canvas sidebar */
+
+    .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+
+        width: 280px;
+        max-width: 85vw;
+
+        height: 100vh;
+        height: 100dvh;
+
+        z-index: 1000;
+
+        transform: translateX(-100%);
+        visibility: hidden;
+
+        transition: transform 0.3s ease,
+                    visibility 0.3s;
+
+        overflow-y: auto;
+    }
+
+    .sidebar.sidebar-open {
+        transform: translateX(0);
+        visibility: visible;
+    }
+
+    /* Background overlay */
+
+    .sidebar-overlay {
+        display: block;
+        position: fixed;
+        inset: 0;
+
+        background: rgba(0, 0, 0, 0.4);
+        z-index: 999;
+
+        animation: fadeIn 0.2s ease;
+    }
+
+    /* Show mobile controls */
+
+    .menu-toggle,
+    .sidebar-close {
+        display: flex;
+    }
+
+    .brand {
+        margin-bottom: 36px;
+    }
+
+    .navbar {
+        padding: 0 16px;
+    }
+
+    .navbar-left {
+        gap: 12px;
+    }
+
+    .page-content {
+        padding: 20px;
+    }
+
+    .page-content h1 {
+        font-size: 23px;
+    }
+}
+
+
+/* Very small mobile screens */
+
+@media (max-width: 480px) {
+
+    .breadcrumb span,
+    .breadcrumb svg {
+        display: none;
+    }
+
+    .page-content {
+        padding: 16px;
+    }
+
+    .page-content h1 {
+        font-size: 21px;
+    }
+}
+
+
+/* Overlay animation */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+
+/* Accessibility: reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+    .sidebar {
+        transition: none;
+    }
+
+    .sidebar-overlay {
+        animation: none;
+    }
+}
